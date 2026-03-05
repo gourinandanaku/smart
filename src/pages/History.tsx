@@ -16,13 +16,15 @@ const mockHistory = [
 export default function History() {
   const [searchParams] = useSearchParams()
   const plotId = searchParams.get('plot') || '1'
+  const location = searchParams.get('location') || 'Unknown location'
+  const plotName = searchParams.get('name') || 'Plot'
   const [data] = useState(mockHistory)
 
   return (
     <div>
-      <h1 style={{ marginTop: 0 }}>Historical Sensor Data</h1>
+      <h1 style={{ marginTop: 0 }}>Historical Sensor Data {plotName ? `— ${plotName}` : ''}</h1>
       <p style={{ color: 'var(--text-muted)' }}>
-        Trend analysis for Plot #{plotId}. Connect your backend to load real historical data.
+        {plotName ? `Plot ${plotId} (${location}) — ` : `Plot #{plotId} — `}Trend analysis. Connect your backend to load real historical data.
       </p>
       <div className="card" style={{ marginTop: '1rem', overflow: 'hidden' }}>
         <h3 style={{ marginTop: 0 }}>Trends (last 7 days)</h3>

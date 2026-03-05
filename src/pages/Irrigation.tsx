@@ -1,7 +1,13 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 // FR2: Auto control irrigation based on soil moisture thresholds and weather
 export default function Irrigation() {
+  const [searchParams] = useSearchParams()
+  const plotId = searchParams.get('plot') || '1'
+  const location = searchParams.get('location') || 'Unknown location'
+  const plotName = searchParams.get('name') || 'Plot'
+  
   const [autoOn, setAutoOn] = useState(true)
   const [thresholdLow, setThresholdLow] = useState(25)
   const [thresholdHigh, setThresholdHigh] = useState(65)
@@ -12,9 +18,9 @@ export default function Irrigation() {
 
   return (
     <div>
-      <h1 style={{ marginTop: 0 }}>Irrigation Control</h1>
+      <h1 style={{ marginTop: 0 }}>Irrigation Control — {plotName || 'General'}</h1>
       <p style={{ color: 'var(--text-muted)' }}>
-        Automatic irrigation based on soil moisture thresholds and weather forecast data.
+        {plotName ? `Plot ${plotId} (${location}) — ` : ''}Automatic irrigation based on soil moisture thresholds and weather forecast data.
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', maxWidth: 800, marginTop: '1rem' }}>
         <div className="card">
@@ -30,6 +36,7 @@ export default function Irrigation() {
                 border: 'none',
                 borderRadius: 6,
                 color: 'white',
+                cursor: 'pointer',
               }}
             >
               {autoOn ? 'Disable' : 'Enable'}

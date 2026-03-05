@@ -1,16 +1,50 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // FR3: Weather forecasting — rainfall probability and temperature trends for irrigation planning
-const mockForecast = [
-  { day: 'Today', temp: 28, rain: 10, desc: 'Partly cloudy' },
-  { day: 'Tomorrow', temp: 26, rain: 60, desc: 'Rain likely' },
-  { day: 'Day 3', temp: 27, rain: 30, desc: 'Scattered showers' },
-  { day: 'Day 4', temp: 29, rain: 5, desc: 'Sunny' },
-  { day: 'Day 5', temp: 30, rain: 0, desc: 'Clear' },
-]
+type ForecastItem = {
+  day: string
+  temp: number
+  rain: number
+  desc: string
+}
 
 export default function Weather() {
-  const [forecast] = useState(mockForecast)
+  const [forecast, setForecast] = useState<ForecastItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+  const fetchWeather = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+
+      const res = await fetch('http://localhost:5000/api/weather')
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch weather')
+      }
+
+      const data = await res.json()
+
+      const items = (data.list || []).slice(0, 5).map((entry, idx) => ({
+        day: idx === 0 ? 'Now' : `Next ${idx * 3}h`,
+        temp: Math.round(entry.main?.temp ?? 0),
+        rain: Math.round((entry.pop ?? 0) * 100),
+        desc: entry.weather?.[0]?.description ?? 'N/A',
+      }))
+
+      setForecast(items)
+
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchWeather()
+}, [])
 
   return (
     <div>
@@ -18,6 +52,12 @@ export default function Weather() {
       <p style={{ color: 'var(--text-muted)' }}>
         Rainfall probability and temperature trends used for irrigation planning.
       </p>
+      {loading && <p>Loading latest forecast from server...</p>}
+      {error && (
+        <p style={{ color: 'red', marginTop: '0.5rem' }}>
+          Failed to load weather data: {error}
+        </p>
+      )}
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1rem' }}>
         {forecast.map((f) => (
           <div key={f.day} className="card" style={{ minWidth: 140 }}>

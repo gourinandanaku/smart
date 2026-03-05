@@ -1,14 +1,9 @@
 import { Link } from 'react-router-dom'
 
 const quickLinks = [
-  { to: '/sensors', label: 'Real-time sensors', desc: 'Soil moisture, temperature, humidity' },
-  { to: '/irrigation', label: 'Irrigation control', desc: 'Auto control based on thresholds' },
-  { to: '/weather', label: 'Weather forecast', desc: 'Rainfall & temperature for planning' },
   { to: '/disease', label: 'Disease detection', desc: 'Upload leaf images for AI analysis' },
   { to: '/crops', label: 'Crop details', desc: 'Optimal ranges & fertilizer suggestions' },
-  { to: '/alerts', label: 'Alerts', desc: 'Low moisture, rainfall, diseases' },
   { to: '/plots', label: 'Farm plots', desc: 'Multiple plots, separate dashboards' },
-  { to: '/history', label: 'History', desc: 'Sensor trends & graphs' },
   { to: '/marketplace', label: 'Marketplace', desc: 'List & buy products' },
 ]
 

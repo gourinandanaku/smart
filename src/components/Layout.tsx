@@ -2,14 +2,9 @@ import { Outlet, NavLink } from 'react-router-dom'
 
 const navItems = [
   { to: '/', label: 'Dashboard' },
-  { to: '/sensors', label: 'Sensors' },
-  { to: '/irrigation', label: 'Irrigation' },
-  { to: '/weather', label: 'Weather' },
   { to: '/disease', label: 'Disease Detection' },
   { to: '/crops', label: 'Crop Details' },
-  { to: '/alerts', label: 'Alerts' },
   { to: '/plots', label: 'Farm Plots' },
-  { to: '/history', label: 'History' },
   { to: '/marketplace', label: 'Marketplace' },
 ]
 
